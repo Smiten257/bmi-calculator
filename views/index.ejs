@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>BMI Calculator</h1>
+      <p class="lead">Enter your weight and height to find your body mass index.</p>
+    </header>
+
+    <form id="bmi-form" class="card" action="/calculate-bmi" method="POST" novalidate>
+      <div class="field">
+        <label for="weight">Weight, kg</label>
+        <input id="weight" name="weight" type="text" inputmode="decimal" autocomplete="off"
+               placeholder="for example 68.5" value="<%= values.weight %>" required>
+      </div>
+
+      <div class="field">
+        <label for="height">Height, cm</label>
+        <input id="height" name="height" type="text" inputmode="decimal" autocomplete="off"
+               placeholder="for example 175" value="<%= values.height %>" required>
+      </div>
+
+      <div id="form-error" class="error" role="alert" <% if (!errors.length) { %>hidden<% } %>>
+        <ul id="error-list">
+          <% errors.forEach(function (message) { %>
+            <li><%= message %></li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <button type="submit" class="btn">Calculate BMI</button>
+    </form>
+
+    <% if (result) { %>
+    <section class="result result--<%= result.key %>" aria-live="polite">
+      <p class="result-label">Your BMI</p>
+      <p class="result-value"><%= result.bmi %></p>
+      <p class="result-category"><%= result.category %></p>
+      <p class="result-message"><%= result.message %></p>
+
+      <div class="scale" role="img"
+           aria-label="BMI scale. Your BMI of <%= result.bmi %> is in the <%= result.category %> range.">
+        <div class="scale-bar">
+          <span class="seg seg-underweight" style="flex-grow: 8.5"></span>
+          <span class="seg seg-normal" style="flex-grow: 6.5"></span>
+          <span class="seg seg-overweight" style="flex-grow: 5"></span>
+          <span class="seg seg-obese" style="flex-grow: 10"></span>
+          <span class="marker" style="left: <%= result.markerPercent %>%"></span>
+        </div>
+        <ul class="legend">
+          <li><i class="dot seg-underweight"></i>Underweight &lt; 18.5</li>
+          <li><i class="dot seg-normal"></i>Normal 18.5 to 24.9</li>
+          <li><i class="dot seg-overweight"></i>Overweight 25 to 29.9</li>
+          <li><i class="dot seg-obese"></i>Obese 30 and above</li>
+        </ul>
+      </div>
+    </section>
+    <% } %>
+
+    <p class="note">BMI is a general screening value. It is not a medical diagnosis.</p>
+  </main>
+
+  <script src="/js/validate.js"></script>
+</body>
+</html>
